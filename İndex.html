@@ -1,0 +1,29 @@
+<h2>Basit Slot Oyunu</h2>
+<div id="slot1" style="font-size: 50px;">🍒</div>
+<div id="slot2" style="font-size: 50px;">🍋</div>
+<div id="slot3" style="font-size: 50px;">🍊</div>
+
+<button onclick="spin()">Oyna</button>
+<p id="result"></p>
+const symbols = ['🍒', '🍋', '🍊', '⭐', '7️⃣'];
+
+function spin() {
+  const slot1 = document.getElementById('slot1');
+  const slot2 = document.getElementById('slot2');
+  const slot3 = document.getElementById('slot3');
+  const result = document.getElementById('result');
+
+  const s1 = symbols[Math.floor(Math.random() * symbols.length)];
+  const s2 = symbols[Math.floor(Math.random() * symbols.length)];
+  const s3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+  slot1.innerText = s1;
+  slot2.innerText = s2;
+  slot3.innerText = s3;
+
+  if (s1 === s2 && s2 === s3) {
+    result.innerText = "Tebrikler! Kazandınız 🎉";
+  } else {
+    result.innerText = "Tekrar deneyin!";
+  }
+}
